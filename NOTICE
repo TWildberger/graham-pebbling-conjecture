@@ -1,0 +1,25 @@
+NOTICE — Graham's Pebbling Conjecture Disproof (Mathlib / FormalConjectures Bridge)
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Attribution of Third-Party Apache-2.0 Components:
+
+1. Bipartite-Square Counterexample & Core Lean 4.34.1 Formalization (`GrahamPebbling/Balance.lean`,
+   `GrahamPebbling/Model.lean`, `GrahamPebbling/PlayBalance.lean`, `GrahamPebbling/WordGraph.lean`,
+   `GrahamPebbling/ProductLoss.lean`, `GrahamPebbling/FactorPrice.lean`, `GrahamPebbling/Main.lean`):
+   - Original author: Sulaiman Appozai (2026), "Counterexamples to Graham's pebbling conjecture",
+     Hexagon 2612.03582v1 (https://hexagonmath.org/2612.03582v1), Zenodo archive v1.0.0
+     (https://doi.org/10.5281/zenodo.25340584), and https://github.com/Appozai/Graph-Pebbling
+     (released under Apache-2.0 for code / Lean sources).
+   - Modifications in this repository by Tyler Wildberger (2026): ported to Lean 4.36.0 `module`
+     system (`module`, `public import`, `@[expose] public section`) and silenced top-level `#print`
+     commands for clean `-DwarningAsError=true` library builds.
+
+2. `PebblingNumberConjecture` Challenge Definitions (`Challenge.lean`, `Solution.lean`):
+   - Adapted from `FormalConjectures/Wikipedia/PebblingNumberConjecture.lean`,
+     Copyright 2025 The Formal Conjectures Authors (https://github.com/google-deepmind/formal-conjectures),
+     licensed under Apache-2.0.
+
+3. Mathlib `SimpleGraph` & `sInf` Semantic Bridge, Non-Vacuity Proof, and Multi-Kernel Audit
+   (`GrahamPebbling/Bridge.lean`, `Solution.lean`, `Audit.lean`):
+   - Copyright 2026 Tyler Wildberger, licensed under Apache-2.0.

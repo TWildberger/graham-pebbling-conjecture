@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PebblingNumberConjecture.pebbling_number_conjecture",
+    "PebblingNumberConjecture.bipartite_square_unbounded_excess",
+    "PebblingNumberConjecture.appozai_2026_bipartite_square_theorem",
+    "PebblingNumberConjecture.pebblingNumber_mem_admissible"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

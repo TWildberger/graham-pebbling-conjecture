@@ -1,0 +1,136 @@
+version: v0.4
+project:
+  name: 'Disproof of Graham''s Pebbling Conjecture: Mathlib SimpleGraph and FormalConjectures Bridge'
+  description: >-
+    Lean 4.36.0 stock-Mathlib and Google DeepMind FormalConjectures formalization refuting
+    Ronald Graham's 1989 graph pebbling conjecture (pi(G □ H) <= pi(G) * pi(H)), building on and
+    bridging Sulaiman Appozai's December 2026 bipartite-square counterexample family J(L)
+    (Hexagon 2612.03582v1; Apache-2.0 Core Lean 4.34.1 package, Zenodo 10.5281/zenodo.25340584).
+    Ports Appozai's symbolic word-insertion graph construction J(L) (L >= 2^21, m = 2^L - 1,
+    h = 4 m^2, D = (m + 3) h) to the Lean 4.36.0 module system and establishes an unconditional
+    semantic bridge to Mathlib's SimpleGraph, SimpleGraph.Connected, SimpleGraph.IsBipartite,
+    SimpleGraph.boxProd (G □ H), and FormalConjectures/Wikipedia/PebblingNumberConjecture.lean's
+    sInf-based PebblingNumber (including an explicit universal non-vacuity proof that the
+    admissible pebbling budget set is nonempty on every finite connected SimpleGraph, ruling out
+    sInf empty = 0 on Nat). Proves PebblingNumberConjecture.pebbling_number_conjecture (negation
+    of the universal product inequality), bipartite_square_unbounded_excess (pi(G)^2 + K <
+    pi(G □ G) on connected bipartite squares for every K), and
+    appozai_2026_bipartite_square_theorem (Theorem 1.1: pi(J(L)) = 2^D and
+    pi(J(L) □ J(L)) >= 2^(2D) + (3L - 24 * 2^16) * 2^(L - 1)).
+  authors:
+  - Sulaiman Appozai
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C57'
+  - '05C76'
+  - '68V20'
+sources:
+- title: 'Counterexamples to Graham''s pebbling conjecture'
+  authors:
+  - Sulaiman Appozai
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.03582v1
+  location: https://hexagonmath.org/2612.03582v1
+  license: CC-BY-4.0
+  note: >-
+    Formalizes Theorem 1.1 of Appozai (2026) in stock Mathlib SimpleGraph and discharges the
+    disproof of Graham's pebbling number conjecture: for every L >= 2^21, the finite connected
+    bipartite word-insertion graph J(L) satisfies pi(J(L)) = 2^D and
+    pi(J(L) □ J(L)) >= 2^(2D) + (3L - 24 * 2^16) * 2^(L - 1).
+- title: 'FormalConjectures/Wikipedia/PebblingNumberConjecture.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/PebblingNumberConjecture.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/PebblingNumberConjecture.lean
+  license: Apache-2.0
+  note: >-
+    Matches every definition in FormalConjectures/Wikipedia/PebblingNumberConjecture.lean
+    verbatim (PebbleDistribution, NumberOfPebbles, IsPebblingMove, PebblePath, ExistsPebblePath,
+    IsReachable, PebblingNumber) and disproves pebbling_number_conjecture unconditionally.
+- title: 'Graph pebbling'
+  authors:
+  - Fan R. K. Chung
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1137/0402047
+  location: https://doi.org/10.1137/0402047
+  note: >-
+    Introduces graph pebbling on hypercubes and records Ronald Graham's 1989 product conjecture
+    pi(G □ H) <= pi(G) * pi(H) (SIAM J. Discrete Math. 2 (1989), 467-472).
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.25340584
+  relationship: ports
+  note: >-
+    Ports Sulaiman Appozai's Apache-2.0 zero-dependency Core Lean 4.34.1 verification modules
+    (https://github.com/Appozai/Graph-Pebbling, results/graham-bipartite-squares/lean) to the
+    Lean 4.36.0 module system and proves the stock-Mathlib SimpleGraph / FormalConjectures
+    PebblingNumber bridge and sInf non-vacuity theorems in GrahamPebbling/Bridge.lean.
+status:
+  scope: >-
+    Complete unconditional proof of PebblingNumberConjecture.pebbling_number_conjecture,
+    PebblingNumberConjecture.bipartite_square_unbounded_excess,
+    PebblingNumberConjecture.appozai_2026_bipartite_square_theorem, and
+    PebblingNumberConjecture.pebblingNumber_mem_admissible (0 sorrys, 0 custom axioms,
+    0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 module port of Appozai's Apache-2.0 Core Lean pebbling development paired with
+      a new stock-Mathlib SimpleGraph / boxProd / IsBipartite / sInf non-vacuity bridge, verified
+      via leanchecker --fresh and lake comparator --paranoid across independent proof kernels.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim definition alignment with FormalConjectures/Wikipedia/PebblingNumberConjecture.lean,
+    sInf non-vacuity on Nat, Apache-2.0 upstream attribution, and standard axiom hygiene in Lean 4.36.0.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: PebblingNumberConjecture
+  statements:
+  - source: 'FormalConjectures/Wikipedia/PebblingNumberConjecture.lean (disproof of pebbling_number_conjecture)'
+    lean: PebblingNumberConjecture.pebbling_number_conjecture
+    module: Solution
+    status: proved
+    note: Refutation of Graham's universal product inequality pi(G □ H) <= pi(G) * pi(H) on connected finite SimpleGraphs.
+  - source: 'Appozai (2026), Hexagon 2612.03582v1, Corollary of Theorem 1.1 (unbounded additive excess on bipartite squares)'
+    lean: PebblingNumberConjecture.bipartite_square_unbounded_excess
+    module: Solution
+    status: proved
+    note: 'For every K in Nat, there exists a finite connected bipartite SimpleGraph G with pi(G)^2 + K < pi(G □ G).'
+  - source: 'Appozai (2026), Hexagon 2612.03582v1, Theorem 1.1 (quantitative bipartite-square lower bound)'
+    lean: PebblingNumberConjecture.appozai_2026_bipartite_square_theorem
+    module: Solution
+    status: proved
+    note: Quantitative Mathlib SimpleGraph statement for all L >= 2^21 giving pi(G) = 2^D and pi(G □ G) >= 2^(2D) + (3L - 24 * 2^16) * 2^(L - 1).
+  - source: 'Non-vacuity guard for sInf-based PebblingNumber on Nat'
+    lean: PebblingNumberConjecture.pebblingNumber_mem_admissible
+    module: Solution
+    status: proved
+    note: Proves that on every finite connected SimpleGraph G, PebblingNumber G hG belongs to the admissible pebbling set (ruling out sInf empty = 0).
+acknowledgements: >-
+  Full credit for the mathematical disproof of Graham's pebbling conjecture and the original
+  Apache-2.0 zero-dependency Core Lean 4.34.1 formalization (`Appozai/Graph-Pebbling`, Zenodo
+  10.5281/zenodo.25340584) belongs to Sulaiman Appozai. We also thank Google DeepMind's Formal
+  Conjectures authors, the Mathlib community, and the authors of lean4lean, nanoda_rs, con-leche,
+  and con-ron.

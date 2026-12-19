@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Lean 4.36.0 Mathlib and FormalConjectures Bridge for the Disproof of Graham's Pebbling Conjecture"
+message: "If you use this formalization, please cite both Sulaiman Appozai's 2026 counterexample paper/archive and this Mathlib/FormalConjectures bridge repository."
+type: software
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+license: Apache-2.0
+repository-code: "https://github.com/TWildberger/graham-pebbling-conjecture"
+references:
+  - type: article
+    title: "Counterexamples to Graham's pebbling conjecture"
+    authors:
+      - given-names: Sulaiman
+        family-names: Appozai
+    year: 2026
+    url: "https://hexagonmath.org/2612.03582v1"
+  - type: software
+    title: "Graph-Pebbling: Seven preprints with Core Lean 4.34.1 proofs"
+    authors:
+      - given-names: Sulaiman
+        family-names: Appozai
+    year: 2026
+    doi: "10.5281/zenodo.25340584"
+    repository-code: "https://github.com/Appozai/Graph-Pebbling"

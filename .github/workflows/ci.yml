@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, palomar]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  metadata:
+    name: Check metadata and source requirements
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate formalization metadata
+        run: ruby scripts/validate-formalization.rb
+      - name: Check Lean source requirements
+        run: python3 scripts/check-lean-sources.py
+
+  build-and-compare:
+    name: Build library, audit, and multi-kernel comparator
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Build GrahamPebbling, Challenge, Solution, and Audit
+        run: |
+          lake exe cache get
+          lake build
+          lake env leanchecker --fresh Solution
+      - name: Install bubblewrap and run lake comparator --paranoid
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bash ./scripts/verify-comparator.sh
+          lake comparator --paranoid
